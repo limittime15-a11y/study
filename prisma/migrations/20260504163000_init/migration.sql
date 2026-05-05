@@ -1,20 +1,22 @@
 -- CreateTable
 CREATE TABLE "User" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
-    "startDate" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "startDate" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "currentMonth" INTEGER NOT NULL DEFAULT 1,
     "planLength" INTEGER NOT NULL DEFAULT 6,
     "darkMode" BOOLEAN NOT NULL DEFAULT false,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "Syllabus" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "subjectName" TEXT NOT NULL,
     "learningGoal" TEXT NOT NULL,
     "syllabusUnits" TEXT NOT NULL,
@@ -28,26 +30,30 @@ CREATE TABLE "Syllabus" (
     "progressRules" TEXT NOT NULL,
     "recoveryRules" TEXT NOT NULL,
     "durationMonths" INTEGER NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Syllabus_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "MonthlyPlan" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "monthNumber" INTEGER NOT NULL,
     "theme" TEXT NOT NULL,
     "durationDays" INTEGER NOT NULL,
     "sourceJsonName" TEXT NOT NULL,
     "sourcePdfName" TEXT,
     "isActive" BOOLEAN NOT NULL DEFAULT true,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "MonthlyPlan_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "DailyTask" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "monthNumber" INTEGER NOT NULL,
     "dayNumber" INTEGER NOT NULL,
     "topic" TEXT NOT NULL,
@@ -59,17 +65,18 @@ CREATE TABLE "DailyTask" (
     "priority" TEXT NOT NULL,
     "estimatedTime" INTEGER NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'Not Started',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
-    CONSTRAINT "DailyTask_monthNumber_fkey" FOREIGN KEY ("monthNumber") REFERENCES "MonthlyPlan" ("monthNumber") ON DELETE RESTRICT ON UPDATE CASCADE
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "DailyTask_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "UserProgress" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "dailyTaskId" TEXT,
-    "date" DATETIME NOT NULL,
+    "date" TIMESTAMP(3) NOT NULL,
     "monthNumber" INTEGER NOT NULL,
     "dayNumber" INTEGER NOT NULL,
     "theoryDone" BOOLEAN NOT NULL DEFAULT false,
@@ -87,31 +94,32 @@ CREATE TABLE "UserProgress" (
     "progressLevel" TEXT NOT NULL DEFAULT 'Poor Progress',
     "githubProof" TEXT,
     "notes" TEXT,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
-    CONSTRAINT "UserProgress_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "UserProgress_dailyTaskId_fkey" FOREIGN KEY ("dailyTaskId") REFERENCES "DailyTask" ("id") ON DELETE SET NULL ON UPDATE CASCADE
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "UserProgress_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "RecoveryTask" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "originalMonth" INTEGER NOT NULL,
     "originalDay" INTEGER NOT NULL,
     "taskName" TEXT NOT NULL,
     "taskType" TEXT NOT NULL,
     "reasonIncomplete" TEXT NOT NULL,
-    "recoveryDate" DATETIME NOT NULL,
+    "recoveryDate" TIMESTAMP(3) NOT NULL,
     "recoveryStatus" TEXT NOT NULL DEFAULT 'Must Complete',
     "priority" TEXT NOT NULL,
     "canShift" BOOLEAN NOT NULL DEFAULT true,
     "canSkip" BOOLEAN NOT NULL DEFAULT false,
     "canCompress" BOOLEAN NOT NULL DEFAULT false,
     "suggestedAction" TEXT NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
-    CONSTRAINT "RecoveryTask_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "RecoveryTask_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
@@ -125,3 +133,15 @@ CREATE UNIQUE INDEX "DailyTask_monthNumber_dayNumber_key" ON "DailyTask"("monthN
 
 -- CreateIndex
 CREATE UNIQUE INDEX "UserProgress_userId_monthNumber_dayNumber_key" ON "UserProgress"("userId", "monthNumber", "dayNumber");
+
+-- AddForeignKey
+ALTER TABLE "DailyTask" ADD CONSTRAINT "DailyTask_monthNumber_fkey" FOREIGN KEY ("monthNumber") REFERENCES "MonthlyPlan"("monthNumber") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "UserProgress" ADD CONSTRAINT "UserProgress_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "UserProgress" ADD CONSTRAINT "UserProgress_dailyTaskId_fkey" FOREIGN KEY ("dailyTaskId") REFERENCES "DailyTask"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RecoveryTask" ADD CONSTRAINT "RecoveryTask_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
