@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  startDate    DateTime       @default(now())
+  currentMonth Int            @default(1)
+  planLength   Int            @default(6)
+  darkMode     Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  progress     UserProgress[]
+  recovery     RecoveryTask[]
+}
+
+model Syllabus {
+  id                    String   @id @default(cuid())
+  subjectName           String
+  learningGoal          String
+  syllabusUnits         String
+  monthRoadmap          String
+  toolsRequired         String
+  finalProject          String
+  theoryPracticalRatio  String
+  skillOutcomes         String
+  importantRules        String
+  projectMilestones     String
+  progressRules         String
+  recoveryRules         String
+  durationMonths        Int
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model MonthlyPlan {
+  id             String      @id @default(cuid())
+  monthNumber    Int         @unique
+  theme          String
+  durationDays   Int
+  sourceJsonName String
+  sourcePdfName  String?
+  isActive       Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  dailyTasks     DailyTask[]
+}
+
+model DailyTask {
+  id             String         @id @default(cuid())
+  monthNumber    Int
+  dayNumber      Int
+  topic          String
+  theoryTask     String
+  practicalTask  String
+  revisionTask   String
+  githubTask     String
+  motivation     String
+  priority       String
+  estimatedTime  Int
+  status         String         @default("Not Started")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  monthlyPlan    MonthlyPlan    @relation(fields: [monthNumber], references: [monthNumber])
+  progress       UserProgress[]
+
+  @@unique([monthNumber, dayNumber])
+}
+
+model UserProgress {
+  id                 String       @id @default(cuid())
+  userId             String
+  dailyTaskId         String?
+  date               DateTime
+  monthNumber        Int
+  dayNumber          Int
+  theoryDone         Boolean      @default(false)
+  practicalDone      Boolean      @default(false)
+  revisionDone       Boolean      @default(false)
+  githubDone         Boolean      @default(false)
+  timeSpentMinutes   Int          @default(0)
+  confidenceScore    Int          @default(0)
+  completedTasks     String
+  incompleteTasks    String
+  shiftedTasks       String
+  skippedTasks       String
+  progressPercentage Int          @default(0)
+  dayStatus          String       @default("Not Started")
+  progressLevel      String       @default("Poor Progress")
+  githubProof        String?
+  notes              String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyTask          DailyTask?   @relation(fields: [dailyTaskId], references: [id])
+
+  @@unique([userId, monthNumber, dayNumber])
+}
+
+model RecoveryTask {
+  id                 String   @id @default(cuid())
+  userId             String
+  originalMonth      Int
+  originalDay        Int
+  taskName           String
+  taskType           String
+  reasonIncomplete   String
+  recoveryDate       DateTime
+  recoveryStatus     String   @default("Must Complete")
+  priority           String
+  canShift           Boolean  @default(true)
+  canSkip            Boolean  @default(false)
+  canCompress        Boolean  @default(false)
+  suggestedAction    String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { serialize } from "@/lib/serialize";
 
+export const dynamic = "force-dynamic";
+
 export default async function DailyPlanPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");

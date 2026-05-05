@@ -1,5 +1,4 @@
 import "./globals.css";
-import { getCurrentUser } from "@/lib/auth";
 
 export const metadata = {
   title: "Study",
@@ -7,10 +6,8 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const user = await getCurrentUser();
-
   return (
-    <html lang="en" className={user?.darkMode ? "dark" : ""} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

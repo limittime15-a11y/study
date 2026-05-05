@@ -4,6 +4,8 @@ import { Card, MetricCard, statusTone } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getDashboardSummary } from "@/lib/dashboard";
 
+export const dynamic = "force-dynamic";
+
 export default async function MotivationPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");

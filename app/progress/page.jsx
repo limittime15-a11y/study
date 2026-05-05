@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { reconcileRecoveryPlan } from "@/lib/recovery";
 import { serialize } from "@/lib/serialize";
 
+export const dynamic = "force-dynamic";
+
 export default async function ProgressPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");

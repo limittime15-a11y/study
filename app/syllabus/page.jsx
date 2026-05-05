@@ -2,6 +2,8 @@ import { AppShell } from "@/components/AppShell";
 import { Badge, Card } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export default async function SyllabusPage() {
   const row = await prisma.syllabus.findFirst();
   const syllabus = row

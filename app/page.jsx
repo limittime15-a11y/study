@@ -4,6 +4,8 @@ import { Badge, Card, MetricCard, ProgressBar, statusTone } from "@/components/u
 import { getCurrentUser } from "@/lib/auth";
 import { getDashboardSummary } from "@/lib/dashboard";
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");

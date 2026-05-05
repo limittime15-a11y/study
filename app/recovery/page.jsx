@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { reconcileRecoveryPlan } from "@/lib/recovery";
 import { serialize } from "@/lib/serialize";
 
+export const dynamic = "force-dynamic";
+
 export default async function RecoveryPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
