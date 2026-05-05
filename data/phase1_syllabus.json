@@ -1,0 +1,267 @@
+{
+  "subjectName": "ROS 2 - Linux - C/C++ - Python - Math - AI/ML - Reverse Engineering - x86 - Binary Exploitation",
+  "learningGoal": "Build real systems across robotics, Linux, C/C++, Python, math, AI/ML, reverse engineering, x86, and binary exploitation; produce documented projects, evidence, and a clear specialization direction.",
+  "durationMonths": 6,
+  "finalProject": "Multiple documented projects, one robotics capstone, one polished reverse-engineering capstone, a consistent GitHub record, and clear evidence of growth across systems, robotics, AI/ML, and security analysis.",
+  "toolsRequired": [
+    "Linux shell",
+    "ROS 2 Jazzy",
+    "Gazebo Harmonic",
+    "RViz2",
+    "TurtleSim",
+    "colcon",
+    "C",
+    "C++",
+    "CMake",
+    "Python",
+    "GitHub",
+    "GDB",
+    "Ghidra",
+    "objdump",
+    "readelf",
+    "pwntools",
+    "OpenCV",
+    "YOLOv8",
+    "PyTorch",
+    "MoveIt2",
+    "Nav2",
+    "rosbag2",
+    "Wireshark",
+    "angr",
+    "binwalk",
+    "BinDiff",
+    "YARA"
+  ],
+  "theoryPracticalRatio": {
+    "Linux + C/C++ + Python": "27%",
+    "Math + Core Theory": "20%",
+    "ROS / Robotics / Hardware": "28%",
+    "RE + x86 + Exploitation": "20%",
+    "Optional Physics": "5%"
+  },
+  "skillOutcomes": [
+    "Use Linux daily with shell fluency, permissions, packages, environment variables, and reproducible command notes.",
+    "Write C/C++ and Python programs for systems, robotics nodes, tooling, automation, and analysis.",
+    "Build ROS 2 nodes, topics, services, launch files, simulations, and project evidence.",
+    "Apply vectors, matrices, transforms, probability, covariance, and control intuition to robotics tasks.",
+    "Use GDB, Ghidra, objdump, readelf, pwntools, binwalk, Wireshark, angr, BinDiff, and YARA on self-authored, CTF, VM, or authorized targets.",
+    "Document every important result with GitHub commits, screenshots, command logs, bags, reports, and README notes.",
+    "Create robotics and reverse-engineering portfolio projects backed by evidence instead of tutorial-only work."
+  ],
+  "monthRoadmap": [
+    {
+      "month": 1,
+      "theme": "Foundations: Build from Day One",
+      "coreTopics": "Linux shell, ROS 2 Jazzy setup, C/C++/Python refresh, vectors and matrices, x86 registers, ELF structure, Ghidra basics.",
+      "mainOutput": "Turtle Controller and Self-Authored Binary Analysis."
+    },
+    {
+      "month": 2,
+      "theme": "Structured Systems + Simulation",
+      "coreTopics": "TF2, URDF/Xacro, Gazebo, RViz2, rosbag2, launch files, GDB, strace/ltrace, Ghidra XREFs, ELF vs PE.",
+      "mainOutput": "Simulated Diff-Drive Robot and Binary Comparison Report."
+    },
+    {
+      "month": 3,
+      "theme": "Perception, Navigation + Exploitation Intro",
+      "coreTopics": "OpenCV, cv_bridge, SLAM, Nav2, AMCL, ArUco, YOLO, memory layout, buffer overflow, pwntools, ret2libc concept.",
+      "mainOutput": "Object-Aware Robot and Beginner Pwn Challenge."
+    },
+    {
+      "month": 4,
+      "theme": "Sensor Fusion + Embedded RE",
+      "coreTopics": "Uncertainty, covariance, EKF, robot_localization, IMU and wheel odometry fusion, ROS-Arduino serial bridge, ARM, binwalk, firmware analysis.",
+      "mainOutput": "ROS Brain + Arduino Body and Firmware Inspection."
+    },
+    {
+      "month": 5,
+      "theme": "Advanced Control + Deeper RE",
+      "coreTopics": "ros2_control, MoveIt2, behavior trees, YOLO full pipeline, Wireshark, angr, obfuscation, UPX, authorized Android APK RE.",
+      "mainOutput": "Smart Robot Portfolio Piece and Advanced RE Mini-Report."
+    },
+    {
+      "month": 6,
+      "theme": "Capstone: Performance, Polish, Portfolio",
+      "coreTopics": "Callback groups, lifecycle nodes, ros2_tracing, evaluation bags, Docker + ROS 2 containers, BinDiff, YARA, structured RE reporting.",
+      "mainOutput": "Robotics capstone, reverse-engineering capstone, demo video, README, and portfolio write-up."
+    }
+  ],
+  "syllabusUnits": [
+    {
+      "month": 1,
+      "title": "Foundations: Build from Day One",
+      "theoryTopics": [
+        "Linux terminal navigation, package install, permissions, environment variables, compile/link/run flow.",
+        "C/C++ pointers, references, RAII, smart pointers, CMake essentials, and Python OOP/file I/O/venv/unittest.",
+        "Vectors, coordinates, trigonometry, matrix addition, multiplication, transpose, magnitude, dot and cross product intuition.",
+        "ROS 2 architecture, nodes, topics, publishers, subscribers, services, ROS CLI, TurtleSim, rqt_graph, colcon workspace.",
+        "Compile-link-load-execute flow, ELF sections/symbols/headers, x86-64 registers, stack frames, calling conventions, Ghidra basics."
+      ],
+      "practicalTasks": [
+        "Install and verify ROS 2 Jazzy.",
+        "Create a colcon workspace and build simple ROS Python/C++ nodes.",
+        "Inspect publisher/subscriber graphs and service calls.",
+        "Build a Turtle Controller.",
+        "Compile and inspect self-authored binaries with objdump, readelf, and Ghidra."
+      ]
+    },
+    {
+      "month": 2,
+      "title": "Structured Systems + Simulation",
+      "theoryTopics": [
+        "Process management, permissions, bash scripting, CMake/colcon habits, Python log scripts, tests, Git.",
+        "Matrix multiplication, 2D transforms, rotation matrices, coordinate frames, transform composition.",
+        "Services, topics, actions, launch files, parameters, QoS, TF2, URDF/Xacro, Gazebo Harmonic, ros_gz_bridge, RViz2, rosbag2.",
+        "Static vs dynamic analysis, GDB/pwndbg, breakpoints, watchpoints, stepping, ltrace, strace, Ghidra XREFs, ELF vs PE."
+      ],
+      "practicalTasks": [
+        "Build TF2 broadcasters and inspect frames in RViz2.",
+        "Create URDF/Xacro robot models and simulate sensors in Gazebo.",
+        "Record and replay rosbag2 data.",
+        "Analyze binaries dynamically with GDB, strace, and ltrace.",
+        "Build a simulated diff-drive robot and binary comparison report."
+      ]
+    },
+    {
+      "month": 3,
+      "title": "Perception, Navigation + Exploitation Intro",
+      "theoryTopics": [
+        "Python for OpenCV, image pipelines, C memory model, stack vs heap, log scripts, debugging utilities.",
+        "Rigid-body motion intuition, probability intuition, image coordinates vs robot coordinates, costmap and spatial reasoning.",
+        "Camera topics, cv_bridge, SLAM with slam_toolbox, Nav2, AMCL, ArUco marker detection and transform publication.",
+        "Memory layout, stack buffer overflow, return address overwrite, pwntools, ASLR, NX, ret2libc concept."
+      ],
+      "practicalTasks": [
+        "Build ROS image processing pipelines.",
+        "Run SLAM and Nav2 in simulation.",
+        "Create YOLO or marker detection nodes that influence robot behavior.",
+        "Write and analyze a vulnerable C program in a VM.",
+        "Complete an object-aware robot and beginner pwn challenge."
+      ]
+    },
+    {
+      "month": 4,
+      "title": "Sensor Fusion + Embedded RE",
+      "theoryTopics": [
+        "Data-analysis scripts, matplotlib, cleaner ROS package structure, serial tools.",
+        "Uncertainty, covariance, weighted estimate, Kalman filter intuition, statistics for sensor evaluation.",
+        "robot_localization EKF, IMU + wheel odometry fusion, covariance in PoseWithCovarianceStamped, ROS-Arduino serial bridge.",
+        "ARM architecture, bare-metal binary analysis, binwalk, raw firmware in Ghidra, UART analysis."
+      ],
+      "practicalTasks": [
+        "Configure EKF and compare fused pose against ground truth.",
+        "Plot sensor data and analyze covariance effects.",
+        "Build a ROS-Arduino serial bridge demo.",
+        "Extract and inspect firmware with binwalk and Ghidra.",
+        "Record EKF demo bags and write firmware function notes."
+      ]
+    },
+    {
+      "month": 5,
+      "title": "Advanced Control + Deeper RE",
+      "theoryTopics": [
+        "Python for OpenCV/YOLO workflows, C++ structure for larger ROS packages, evaluation scripts, benchmarking.",
+        "Planning vs control vs estimation, optimization intuition, cost functions, error awareness, probability review, path reasoning.",
+        "ros2_control, MoveIt2, motion planning, collision checking, IK, OMPL, behavior trees, YOLO/OpenCV full ROS pipeline.",
+        "Wireshark, symbolic execution with angr, obfuscation, UPX unpacking, authorized Android APK RE."
+      ],
+      "practicalTasks": [
+        "Set up MoveIt2 and planning scenes.",
+        "Create behavior tree nodes and Nav2 recovery behavior experiments.",
+        "Build a YOLO ROS pipeline and measure latency.",
+        "Compare manual reverse engineering with angr-assisted analysis.",
+        "Produce a smart robot portfolio piece and RE mini-report."
+      ]
+    },
+    {
+      "month": 6,
+      "title": "Capstone: Performance, Polish, Portfolio",
+      "theoryTopics": [
+        "Cleanup, reproducibility, packaging, benchmarking, evaluation scripts, sanitizers, valgrind, Docker + ROS 2 containers.",
+        "Review weakest project math: transforms, covariance, probability, planning, and control with evidence.",
+        "Executors, callback groups, lifecycle nodes, ros2_tracing, final integration, evaluation bag suite, architecture cleanup.",
+        "Ethical RE on authorized target, BinDiff, YARA rules, structured RE report with executive summary."
+      ],
+      "practicalTasks": [
+        "Scope and build a robotics capstone.",
+        "Use tracing and evaluation bags to measure performance.",
+        "Select and analyze an authorized RE target.",
+        "Write YARA rules and compare firmware versions with BinDiff.",
+        "Publish final demo, README, reports, and portfolio write-up."
+      ]
+    }
+  ],
+  "projectMilestones": [
+    {
+      "name": "Project 1A: Turtle Controller",
+      "dueBy": "End of Month 1",
+      "evidence": "GitHub repo, screenshots, launch/YAML files, command logs",
+      "completionRule": "Move forward, square, and circle; inspect pose and velocity topics; include README run steps."
+    },
+    {
+      "name": "Project 1B: Self-Authored Binary Analysis",
+      "dueBy": "End of Month 1",
+      "evidence": "objdump/readelf output, Ghidra screenshots, one-page function map",
+      "completionRule": "Compile C++ parser with -O0, -O2, stripped and compare structure."
+    },
+    {
+      "name": "Project 2A: Simulated Diff-Drive Robot",
+      "dueBy": "End of Month 2",
+      "evidence": "Gazebo/RViz2 demo, rosbag2 recording, README",
+      "completionRule": "Spawn and inspect simulated robot with recorded evidence."
+    },
+    {
+      "name": "Project 3A: Object-Aware Robot",
+      "dueBy": "End of Month 3",
+      "evidence": "Detection node, robot reaction demo, screenshots or bag",
+      "completionRule": "Perception result must connect to robot motion or decision."
+    },
+    {
+      "name": "Project 4A: ROS Brain + Arduino Body",
+      "dueBy": "End of Month 4",
+      "evidence": "Serial bridge demo, sensor logs, EKF bags, plots",
+      "completionRule": "Demonstrate layered signal to estimate to command behavior."
+    },
+    {
+      "name": "Project 5A: Smart Robot Portfolio Piece",
+      "dueBy": "End of Month 5",
+      "evidence": "Integrated robot behavior, README, measurements, demo",
+      "completionRule": "Must be a real portfolio piece, not a tutorial copy."
+    },
+    {
+      "name": "Capstone A: Robotics and Capstone B: Reverse Engineering",
+      "dueBy": "End of Month 6",
+      "evidence": "Demo video, README, evaluation evidence, polished RE report",
+      "completionRule": "Back every claim with evidence and publish clean portfolio outputs."
+    }
+  ],
+  "progressRules": {
+    "excellent": "80% or more completed.",
+    "good": "60% to 79% completed.",
+    "normal": "40% to 59% completed.",
+    "poor": "Below 40% completed.",
+    "activeDay": "Theory + practical + proof completed.",
+    "passiveDay": "Some study done, but core tasks incomplete.",
+    "missedDay": "No meaningful study or proof submitted."
+  },
+  "recoveryRules": [
+    "Shift maximum 2 important tasks to the next available day.",
+    "Compress revision and optional review tasks.",
+    "Skip optional tasks only.",
+    "If Linux or ROS setup is missed, shift it as Must Complete before continuing ROS coding.",
+    "If math practice is missed, compress it into a 20-minute recovery block on Tuesday, Thursday, or Sunday review.",
+    "If RE/x86 analysis is missed, shift it to Wednesday or Thursday and keep work limited to self-authored binaries, CTFs, VMs, or authorized targets.",
+    "If GitHub/proof is missed, submit late proof before starting the next day's proof.",
+    "If Saturday project work is missed, create a 2-day recovery plan: project core next day and documentation on Sunday.",
+    "If too many days are missed, restart from the current week goal and recover only Must Complete tasks first."
+  ],
+  "importantRules": [
+    "Master rule: Build real things. Break them. Fix them. Document them.",
+    "Practice first, theory on demand.",
+    "Document everything: ROS demos need bags, screenshots, README notes, or command logs; RE tasks need function maps, tool output, and notes.",
+    "Protect Saturday project time because projects integrate all tracks.",
+    "Simulation first, hardware optional.",
+    "RE and exploitation work must use self-authored binaries, CTFs, VMs, or explicitly authorized targets only.",
+    "If no evidence exists, the dashboard should treat the task as incomplete or passive."
+  ]
+}

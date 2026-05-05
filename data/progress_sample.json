@@ -1,0 +1,51 @@
+{
+  "sampleUser": "demo@example.com",
+  "startDate": "2026-05-01",
+  "progress": [
+    {
+      "monthNumber": 1,
+      "dayNumber": 1,
+      "date": "2026-05-01",
+      "theoryDone": true,
+      "practicalDone": true,
+      "revisionDone": true,
+      "githubDone": true,
+      "timeSpentMinutes": 90,
+      "confidenceScore": 4,
+      "dayStatus": "Active Day",
+      "progressPercentage": 100,
+      "progressLevel": "Excellent Progress",
+      "notes": "Created Linux workspace folders, practiced shell commands, and committed linux-shell-baseline.md."
+    },
+    {
+      "monthNumber": 1,
+      "dayNumber": 2,
+      "date": "2026-05-02",
+      "theoryDone": true,
+      "practicalDone": true,
+      "revisionDone": false,
+      "githubDone": true,
+      "timeSpentMinutes": 80,
+      "confidenceScore": 3,
+      "dayStatus": "Active Day",
+      "progressPercentage": 75,
+      "progressLevel": "Good Progress",
+      "notes": "Installed tools and practiced grep/find. Need to finish the PATH/env reflection."
+    },
+    {
+      "monthNumber": 1,
+      "dayNumber": 3,
+      "date": "2026-05-03",
+      "theoryDone": true,
+      "practicalDone": false,
+      "revisionDone": true,
+      "githubDone": false,
+      "timeSpentMinutes": 45,
+      "confidenceScore": 2,
+      "dayStatus": "Passive Day",
+      "progressPercentage": 30,
+      "progressLevel": "Poor Progress",
+      "notes": "Read ROS setup notes, but install verification and proof still need recovery."
+    }
+  ]
+}
